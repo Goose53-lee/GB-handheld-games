@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GB·BOY 复古掌机 — 高保真拟物点阵游戏机</title>
+  <link rel="stylesheet" href="./styles/desk.css" />
+  <link rel="stylesheet" href="./styles/handheld.css" />
+  <link rel="stylesheet" href="./styles/cartridges.css" />
+</head>
+<body>
+  <!-- Studio Top Control Bar -->
+  <header class="studio-topbar">
+    <div class="brand-cluster">
+      <span class="brand-dot"></span>
+      <span class="brand-title">GB·BOY DMG-01</span>
+      <span class="brand-sub">160×144 原生点阵 · 物理插拔卡带合集</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <!-- Shell Color Swatches -->
+      <div class="ctrl-group" role="group" aria-label="机身换壳配色">
+        <span class="ctrl-label">换壳</span>
+        <button class="swatch-btn active" data-shell="dmg-grey" title="初代复古灰 (DMG-01)"></button>
+        <button class="swatch-btn" data-shell="atomic-purple" title="原子紫半透明 (透视内部PCB)"></button>
+        <button class="swatch-btn" data-shell="crystal-clear" title="冰晶全透潮玩版 (透视内部PCB)"></button>
+        <button class="swatch-btn" data-shell="classic-yellow" title="经典明黄 (Play It Loud!)"></button>
+      </div>
+
+      <!-- Screen Backlight / Palette Switcher -->
+      <button class="pill-btn" id="btn-lcd-mode" title="也可拨动机身左侧滚轮切换">
+        屏幕：DMG 初代豌豆绿
+      </button>
+
+      <!-- Audio Mute Toggle -->
+      <button class="pill-btn" id="btn-mute" title="也可滚动机身右侧音量滚轮">
+        🔊 音效开启
+      </button>
+
+      <!-- Mobile Cartridge Drawer Toggle -->
+      <button class="pill-btn mobile-cart-toggle" id="btn-mobile-rack">
+        📼 换卡带 (4)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Studio Desk Stage -->
+  <main class="desk-stage">
+    <!-- Left / Center: High-Fidelity Skeuomorphic GB·BOY Handheld -->
+    <section class="handheld-column" aria-label="GB·BOY 复古掌机本体">
+      <div class="gbboy-unit powered-on" id="gbboy-unit" data-shell="dmg-grey">
+        <!-- Top Hardware Bay: Sliding Power Switch & Protruding Cartridge Lip -->
+        <div class="top-hardware-bay">
+          <div class="power-switch-assembly" id="power-switch" title="点击拨动电源开关 (快捷键 P)">
+            <div class="power-switch-nub">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="inserted-cart-slot" id="inserted-cart-slot" title="点击弹出当前游戏卡带">
+            <div class="inserted-cart" id="inserted-cart" data-color="classic-grey">
+              <div class="inserted-cart-ribs">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="inserted-cart-pill" id="inserted-cart-label">TETRA DX</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Knurled Thumbwheels -->
+        <div class="side-wheel wheel-left" id="wheel-left" title="左侧对比度/背光滚轮：点击或滚轮切换屏幕模式"></div>
+        <div class="side-wheel wheel-right" id="wheel-right" title="右侧音量滚轮：上下滚动或点击调节音量"></div>
+
+        <!-- Main Molded Shell Body -->
+        <div class="gbboy-shell">
+          <!-- Internal PCB SVG Underlay (Revealed when Atomic Purple / Crystal Clear shell is active!) -->
+          <svg class="pcb-underlay" viewBox="0 0 356 576" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="14" y="14" width="328" height="548" rx="14" fill="#0d4a38" fill-opacity="0.55" stroke="#eab308" stroke-opacity="0.4" stroke-width="1.5"/>
+            <!-- Copper Traces -->
+            <path d="M44 50 V310 L78 344 V490 M62 50 V298 L98 334 V510 M290 65 V320 L252 358 V500 M308 75 V332 L268 372 V515" stroke="#facc15" stroke-opacity="0.42" stroke-width="2"/>
+            <path d="M120 278 H236 M130 290 H226 M95 430 H255 M110 445 H240" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.8"/>
+            <!-- Ribbon Flex Cable behind Screen -->
+            <rect x="132" y="250" width="92" height="36" fill="#d97706" fill-opacity="0.55"/>
+            <!-- Main Sharp LR35902 CPU & Work RAM Chips -->
+            <rect x="138" y="302" width="54" height="54" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="165" y="328" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">DMG-CPU</text>
+            <text x="165" y="339" fill="#94a3b8" font-size="6" font-family="monospace" text-anchor="middle">LR35902</text>
+            <rect x="210" y="308" width="38" height="44" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Gold Contact Pads under D-Pad & A/B -->
+            <circle cx="80" cy="396" r="36" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="244" cy="408" r="18" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2"/>
+            <circle cx="294" cy="384" r="18" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2"/>
+            <!-- Copper Speaker Driver under Bottom-Right Grille -->
+            <circle cx="295" cy="512" r="28" fill="#1f2937" stroke="#f59e0b" stroke-width="2.5"/>
+            <circle cx="295" cy="512" r="13" fill="#b45309" stroke="#fde047" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Top Cap Moulded Grooves & Engraved OFF·ON -->
+          <div class="shell-top-cap">
+            <div class="off-on-engraving" id="off-on-label" title="点击切换电源">◁ OFF·ON ▷</div>
+          </div>
+
+          <!-- Recessed Screen Lens Bezel -->
+          <div class="screen-bezel">
+            <div class="bezel-header">
+              <div class="bezel-stripes"><i></i><i></i></div>
+              <span class="bezel-title">DOT MATRIX WITH STEREO SOUND</span>
+              <div class="bezel-stripes short"><i></i><i></i></div>
+            </div>
+
+            <div class="bezel-body">
+              <div class="battery-indicator">
+                <span class="battery-led" id="battery-led"></span>
+                <span class="battery-label">BATTERY</span>
+              </div>
+
+              <div class="lcd-well">
+                <canvas id="lcd-canvas" width="640" height="576"></canvas>
+                <div class="lcd-glass-glare"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classic Embossed Silk-Screen Wordmark -->
+          <div class="shell-wordmark">
+            <span class="wordmark-maker">RETRO</span>
+            <span class="wordmark-model">GB·BOY</span>
+            <span class="wordmark-tm">TM</span>
+          </div>
+
+          <!-- Tactile Controls Row: 3D Pivot D-Pad + Angled B/A -->
+          <div class="controls-upper">
+            <div class="dpad-well" id="dpad-well" role="group" aria-label="十字方向键">
+              <div class="dpad-cross" id="dpad-cross">
+                <div class="dpad-bar-h"></div>
+                <div class="dpad-bar-v"></div>
+                <div class="dpad-center">
+                  <div class="dpad-pivot-dimple"></div>
+                </div>
+                <div class="dpad-ribs up"><i></i><i></i><i></i></div>
+                <div class="dpad-ribs down"><i></i><i></i><i></i></div>
+                <div class="dpad-ribs left"><i></i><i></i><i></i></div>
+                <div class="dpad-ribs right"><i></i><i></i><i></i></div>
+                <div class="dpad-hit" data-dir="up"></div>
+                <div class="dpad-hit" data-dir="down"></div>
+                <div class="dpad-hit" data-dir="left"></div>
+                <div class="dpad-hit" data-dir="right"></div>
+              </div>
+            </div>
+
+            <div class="ab-cluster-wrap" id="ab-cluster">
+              <div class="ab-pill-recess">
+                <div class="ab-slot">
+                  <button class="ab-btn" id="btn-b" data-btn="b" aria-label="B 键"></button>
+                  <span class="ab-label">B</span>
+                </div>
+                <div class="ab-slot">
+                  <button class="ab-btn" id="btn-a" data-btn="a" aria-label="A 键"></button>
+                  <span class="ab-label">A</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELECT & START Silicone Buttons -->
+          <div class="meta-buttons-row">
+            <div class="meta-slot">
+              <div class="meta-recess">
+                <button class="meta-btn" id="btn-select" data-btn="select" aria-label="SELECT 键"></button>
+              </div>
+              <span class="meta-label">SELECT</span>
+            </div>
+            <div class="meta-slot">
+              <div class="meta-recess">
+                <button class="meta-btn" id="btn-start" data-btn="start" aria-label="START 键"></button>
+              </div>
+              <span class="meta-label">START</span>
+            </div>
+          </div>
+
+          <!-- 6 Diagonal Speaker Slots & PHONES Moulding -->
+          <div class="speaker-grille" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="phones-engraving">🎧 PHONES</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Physical Game Pak Cartridge Display Rack -->
+    <aside class="cartridge-rack-panel" id="cartridge-rack" aria-label="复古游戏卡带展示架">
+      <div class="rack-header">
+        <div class="rack-title-wrap">
+          <h2>GAME PAK 卡带展示架</h2>
+          <p>点击任意卡带自动关机、退卡并插入新卡开机</p>
+        </div>
+        <button class="eject-btn" id="btn-eject-cart" title="拔出当前卡带体验无卡开机彩蛋">
+          ▲ 拔出卡带
+        </button>
+      </div>
+
+      <!-- 4 Collectible Game Boy Cartridges -->
+      <div class="cartridge-grid" id="cartridge-grid"></div>
+
+      <!-- Current Cartridge Guide -->
+      <div class="now-playing-card" id="now-playing-card">
+        <div class="np-row">
+          <span class="np-name" id="np-name">俄罗斯方块 DX · TETRA DX</span>
+          <span class="np-genre" id="np-genre">PUZZLE · 益智消除</span>
+        </div>
+        <div class="np-hint" id="np-hint">◀▶ 移动 · ▲瞬降 · A/B 旋转 · ▼ 软降 · SELECT 幽灵影</div>
+      </div>
+
+      <!-- Side Wheel Synced Dials -->
+      <div class="hardware-dials">
+        <div class="dial-box">
+          <div class="dial-head">
+            <span>机身音量滚轮</span>
+            <span id="vol-readout">72%</span>
+          </div>
+          <input type="range" id="vol-slider" min="0" max="100" value="72" />
+        </div>
+        <div class="dial-box">
+          <div class="dial-head">
+            <span>屏幕模式旋钮</span>
+            <span id="lcd-short-readout">豌豆绿</span>
+          </div>
+          <input type="range" id="lcd-slider" min="0" max="3" step="1" value="0" />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Keyboard Shortcut Legend -->
+  <footer class="desk-footer">
+    <span class="key-hint"><kbd>WASD</kbd> / <kbd>方向键</kbd> 十字键</span>
+    <span class="key-hint"><kbd>J</kbd> / <kbd>X</kbd> / <kbd>Space</kbd> A 键</span>
+    <span class="key-hint"><kbd>K</kbd> / <kbd>Z</kbd> B 键</span>
+    <span class="key-hint"><kbd>Enter</kbd> START</span>
+    <span class="key-hint"><kbd>Shift</kbd> SELECT</span>
+    <span class="key-hint"><kbd>P</kbd> 电源开关</span>
+    <span class="key-hint"><kbd>1</kbd>~<kbd>4</kbd> 快速换卡带</span>
+  </footer>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

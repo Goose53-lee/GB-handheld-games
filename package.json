@@ -1,0 +1,10 @@
+{
+  "name": "gbboy-retro-handheld",
+  "version": "1.0.0",
+  "description": "High-fidelity skeuomorphic retro handheld GB·BOY with cartridge swap & 4 native 160x144 pixel games",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

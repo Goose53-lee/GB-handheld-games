@@ -1,0 +1,277 @@
+/* Studio Desk & Responsive App Layout */
+:root {
+  --bg-studio: #14161b;
+  --bg-mat: #1c1f26;
+  --text-primary: #eef0f4;
+  --text-muted: #969dab;
+  --accent-amber: #f59e0b;
+  --accent-rose: #e11d48;
+  --panel-bg: rgba(28, 32, 41, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.09);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-studio);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 38% 22%, rgba(255, 245, 225, 0.07) 0%, transparent 55%),
+    radial-gradient(circle at 78% 76%, rgba(99, 102, 241, 0.06) 0%, transparent 52%),
+    linear-gradient(180deg, #191c23 0%, #101217 100%);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cutting Mat Subtle Grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 48%, black 30%, transparent 88%);
+  z-index: 0;
+}
+
+/* Top Studio Toolbar */
+.studio-topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--panel-border);
+  background: rgba(16, 18, 24, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.ctrl-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 5px;
+  font-weight: 600;
+}
+
+.swatch-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.swatch-btn:hover {
+  transform: scale(1.12);
+}
+
+.swatch-btn.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+
+.swatch-btn[data-shell="dmg-grey"] {
+  background: linear-gradient(135deg, #d7d3c8 0%, #9b2256 100%);
+}
+.swatch-btn[data-shell="atomic-purple"] {
+  background: linear-gradient(135deg, #8b5cf6 0%, #3b1d70 100%);
+}
+.swatch-btn[data-shell="crystal-clear"] {
+  background: linear-gradient(135deg, #e2e8f0 0%, #38bdf8 100%);
+}
+.swatch-btn[data-shell="classic-yellow"] {
+  background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pill-btn:active {
+  transform: translateY(1px);
+}
+
+/* Main Studio Desk Stage */
+.desk-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 54px;
+  padding: 36px 28px 26px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.handheld-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Status Toast Pill */
+.status-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(15, 18, 25, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 90;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.status-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Keyboard Legend Footer */
+.desk-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 20px 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.key-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.mobile-cart-toggle {
+  display: none;
+}
+
+/* Responsive Mobile Handheld Grip Mode */
+@media (max-width: 900px) {
+  .studio-topbar {
+    padding: 9px 12px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .desk-stage {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 10px 16px;
+  }
+  .desk-footer {
+    display: none;
+  }
+  .mobile-cart-toggle {
+    display: inline-flex;
+  }
+}
